@@ -1,0 +1,25 @@
+# HTTP Cache-Control headers for ultra-fast static asset and image delivery
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/IMAGES/*
+  Cache-Control: public, max-age=2592000
+
+/FONT/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/CSS/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+
+/JS/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+
+/manifest.json
+  Cache-Control: public, max-age=86400
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
